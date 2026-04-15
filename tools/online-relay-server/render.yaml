@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: boxincar-online-relay
+    env: node
+    plan: free
+    rootDir: tools/online-relay-server
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    healthCheckPath: /v1/multiplayer/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: ROOM_IDLE_TTL_MS
+        value: "1800000"
+      - key: MAX_MESSAGES_PER_ROOM
+        value: "8000"
